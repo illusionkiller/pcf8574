@@ -1,9 +1,7 @@
-#ifndef __DECAY_H__
+#ifndef __PCF8575_H__
 #define __PCF8575_H__
 
-#include <rtthread.h>
-#include <rtdevice.h>
-#include <board.h>
+#include "stdint.h"
 
 #ifdef __cplusplus
 extern "C"

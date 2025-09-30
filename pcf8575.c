@@ -7,13 +7,12 @@
  * Date           Author       Notes
  */
 
-#include <stdio.h>
-#include <string.h>
+#include "drv_gpio.h"
 #include "pcf8575.h"
 
-#define DBG_TAG "pcf8575"
-#define DBG_LVL DBG_LOG
-#include <rtdbg.h>
+// #define DRV_DEBUG
+#define LOG_TAG "drv.pcf8575"
+#include <drv_log.h>
 
 struct of_pcf8575_dev
 {
@@ -208,6 +207,7 @@ static int pcf8575_device_probe(void)
         device->type = RT_Device_Class_Char;
         device->user_data = dev;
         rt_device_register(device, dev->of->name, RT_DEVICE_FLAG_INT_RX | RT_DEVICE_FLAG_RDWR | RT_DEVICE_FLAG_STANDALONE);
+        LOG_D("%s dev register successfully",dev->of->name)
     }
     return 0;
 }
