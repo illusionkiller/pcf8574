@@ -8,11 +8,11 @@ extern "C"
 {
 #endif
 
-
 enum pcf8575c_cmd_t
 {
     PCF8575C_CMD_SET_VALUE = 0,
     PCF8575C_CMD_GET_VALUE,
+    PCF8575C_CMD_GET_VALUE_CACHE,
 };
 
 struct pcf8575c_io_map

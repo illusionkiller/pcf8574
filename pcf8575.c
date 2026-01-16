@@ -116,6 +116,15 @@ static rt_err_t _pcf8575_device_control(struct rt_device *dev, int cmd, void *ar
             }
         }
         break;
+        case PCF8575C_CMD_GET_VALUE_CACHE:
+            {
+                if(args)
+                {
+                    struct pcf8575c_io_map *map = (struct pcf8575c_io_map *)args;
+                    map->value = pcf8575->value & map->mask;
+                }
+            }
+            break;
     default:
         ret = -RT_ERROR;
         break;

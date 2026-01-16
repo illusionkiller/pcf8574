@@ -103,7 +103,7 @@ static int pcf8575_sample(void)
         }
         else
         {
-            if (rt_device_open(pcf8575_dev[i], RT_DEVICE_FLAG_RDWR | RT_DEVICE_FLAG_STANDALONE) != RT_EOK)
+            if (rt_device_open(pcf8575_dev[i], RT_DEVICE_FLAG_RDWR) != RT_EOK)
             {
                 LOG_E("open dev(%s) failed", dev_name[i]);
                 return -RT_ERROR;
