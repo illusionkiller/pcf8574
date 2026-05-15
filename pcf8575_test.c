@@ -89,7 +89,7 @@ static int pcf8575_test(int argc, char **argv)
     }
     return ret;
 }
-MSH_CMD_EXPORT_ALIAS(pcf8575_test, pcf, pcf8575 cmd test);
+// MSH_CMD_EXPORT_ALIAS(pcf8575_test, pcf, pcf8575 cmd test);
 
 static int pcf8575_sample(void)
 {
@@ -112,4 +112,4 @@ static int pcf8575_sample(void)
     }
     return 0;
 }
-INIT_APP_EXPORT(pcf8575_sample);
+// INIT_APP_EXPORT(pcf8575_sample);

@@ -179,21 +179,42 @@ static rt_err_t pcf8575_init(struct rt_device *dev)
 }
 
 static struct of_pcf8575_dev of_pcf8575_dev[] = {
-    {.name = "pcf8575_1",
-     .bus_name = "i2c1",
-     .int_pin = PIN_NONE,
-     .pin_mode = PIN_MODE_INPUT,
-     .addr = 0x20,
-     .init_value = 0
-    },
-    {.name = "pcf8575_2",
-     .bus_name = "i2c1",
-     .int_pin = PIN_NONE,
-     .pin_mode = PIN_MODE_INPUT,
-     .addr = 0x21,
-     .init_value = 0
-    },
-
+    // I2C1 - 8 chips (0x20~0x27) - Channels 1~128
+    {.name = "pcf8575_0", .bus_name = "i2c1", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x20, .init_value = 0},
+    {.name = "pcf8575_1", .bus_name = "i2c1", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x21, .init_value = 0},
+    {.name = "pcf8575_2", .bus_name = "i2c1", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x22, .init_value = 0},
+    {.name = "pcf8575_3", .bus_name = "i2c1", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x23, .init_value = 0},
+    {.name = "pcf8575_4", .bus_name = "i2c1", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x24, .init_value = 0},
+    {.name = "pcf8575_5", .bus_name = "i2c1", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x25, .init_value = 0},
+    {.name = "pcf8575_6", .bus_name = "i2c1", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x26, .init_value = 0},
+    {.name = "pcf8575_7", .bus_name = "i2c1", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x27, .init_value = 0},
+    // I2C2 - 8 chips (0x20~0x27) - Channels 129~256
+    {.name = "pcf8575_8", .bus_name = "i2c2", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x20, .init_value = 0},
+    {.name = "pcf8575_9", .bus_name = "i2c2", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x21, .init_value = 0},
+    {.name = "pcf8575_10", .bus_name = "i2c2", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x22, .init_value = 0},
+    {.name = "pcf8575_11", .bus_name = "i2c2", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x23, .init_value = 0},
+    {.name = "pcf8575_12", .bus_name = "i2c2", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x24, .init_value = 0},
+    {.name = "pcf8575_13", .bus_name = "i2c2", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x25, .init_value = 0},
+    {.name = "pcf8575_14", .bus_name = "i2c2", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x26, .init_value = 0},
+    {.name = "pcf8575_15", .bus_name = "i2c2", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x27, .init_value = 0},
+    // I2C3 - 8 chips (0x20~0x27) - Channels 257~384
+    {.name = "pcf8575_16", .bus_name = "i2c3", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x20, .init_value = 0},
+    {.name = "pcf8575_17", .bus_name = "i2c3", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x21, .init_value = 0},
+    {.name = "pcf8575_18", .bus_name = "i2c3", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x22, .init_value = 0},
+    {.name = "pcf8575_19", .bus_name = "i2c3", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x23, .init_value = 0},
+    {.name = "pcf8575_20", .bus_name = "i2c3", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x24, .init_value = 0},
+    {.name = "pcf8575_21", .bus_name = "i2c3", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x25, .init_value = 0},
+    {.name = "pcf8575_22", .bus_name = "i2c3", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x26, .init_value = 0},
+    {.name = "pcf8575_23", .bus_name = "i2c3", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x27, .init_value = 0},
+    // I2C4 - 8 chips (0x20~0x27) - Channels 385~512
+    {.name = "pcf8575_24", .bus_name = "i2c4", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x20, .init_value = 0},
+    {.name = "pcf8575_25", .bus_name = "i2c4", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x21, .init_value = 0},
+    {.name = "pcf8575_26", .bus_name = "i2c4", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x22, .init_value = 0},
+    {.name = "pcf8575_27", .bus_name = "i2c4", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x23, .init_value = 0},
+    {.name = "pcf8575_28", .bus_name = "i2c4", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x24, .init_value = 0},
+    {.name = "pcf8575_29", .bus_name = "i2c4", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x25, .init_value = 0},
+    {.name = "pcf8575_30", .bus_name = "i2c4", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x26, .init_value = 0},
+    {.name = "pcf8575_31", .bus_name = "i2c4", .int_pin = PIN_NONE, .pin_mode = PIN_MODE_INPUT, .addr = 0x27, .init_value = 0},
 };
 
 static struct pcf8575_dev dev_table[sizeof(of_pcf8575_dev) / sizeof(of_pcf8575_dev[0])] = {0};
