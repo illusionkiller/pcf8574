@@ -14,6 +14,27 @@
 #define LOG_TAG "drv.pcf8575"
 #include <drv_log.h>
 
+#ifndef BSP_PCF8575_INSTANCE_COUNT
+#define BSP_PCF8575_INSTANCE_COUNT 1
+#endif
+
+#ifndef BSP_PCF8575_0_DEVICE_NAME
+#define BSP_PCF8575_0_DEVICE_NAME "pcf8575_1"
+#define BSP_PCF8575_0_I2C_BUS_NAME "i2c1"
+#define BSP_PCF8575_0_I2C_ADDRESS 0x20
+#define BSP_PCF8575_0_INT_PIN_NAME "none"
+#define BSP_PCF8575_0_INIT_VALUE 0x0
+#define BSP_PCF8575_0_PIN_MODE PIN_MODE_INPUT
+#endif
+#ifndef BSP_PCF8575_1_DEVICE_NAME
+#define BSP_PCF8575_1_DEVICE_NAME "pcf8575_2"
+#define BSP_PCF8575_1_I2C_BUS_NAME "i2c1"
+#define BSP_PCF8575_1_I2C_ADDRESS 0x21
+#define BSP_PCF8575_1_INT_PIN_NAME "none"
+#define BSP_PCF8575_1_INIT_VALUE 0x0
+#define BSP_PCF8575_1_PIN_MODE PIN_MODE_INPUT
+#endif
+
 struct of_pcf8575_dev
 {
     char *name;
@@ -178,35 +199,36 @@ static rt_err_t pcf8575_init(struct rt_device *dev)
     return RT_EOK;
 }
 
-static struct of_pcf8575_dev of_pcf8575_dev[] = {
-    {.name = "pcf8575_1",
-     .bus_name = "i2c1",
+static struct of_pcf8575_dev of_pcf8575_dev[BSP_PCF8575_INSTANCE_COUNT] = {
+    {.name = BSP_PCF8575_0_DEVICE_NAME,
+     .bus_name = BSP_PCF8575_0_I2C_BUS_NAME,
      .int_pin = PIN_NONE,
-     .pin_mode = PIN_MODE_INPUT,
-     .addr = 0x20,
-     .init_value = 0
-    },
-    {.name = "pcf8575_2",
-     .bus_name = "i2c1",
+     .pin_mode = BSP_PCF8575_0_PIN_MODE,
+     .addr = BSP_PCF8575_0_I2C_ADDRESS,
+     .init_value = BSP_PCF8575_0_INIT_VALUE},
+#if BSP_PCF8575_INSTANCE_COUNT > 1
+    {.name = BSP_PCF8575_1_DEVICE_NAME,
+     .bus_name = BSP_PCF8575_1_I2C_BUS_NAME,
      .int_pin = PIN_NONE,
-     .pin_mode = PIN_MODE_INPUT,
-     .addr = 0x21,
-     .init_value = 0
-    },
-
+     .pin_mode = BSP_PCF8575_1_PIN_MODE,
+     .addr = BSP_PCF8575_1_I2C_ADDRESS,
+     .init_value = BSP_PCF8575_1_INIT_VALUE},
+#endif
 };
 
-static struct pcf8575_dev dev_table[sizeof(of_pcf8575_dev) / sizeof(of_pcf8575_dev[0])] = {0};
+static struct pcf8575_dev dev_table[BSP_PCF8575_INSTANCE_COUNT] = {0};
 
 static int pcf8575_device_probe(void)
 {
     struct pcf8575_dev *dev;
     rt_device_t device = RT_NULL;
     rt_err_t ret = RT_EOK;
-    for (int i = 0; i < sizeof(dev_table) / sizeof(dev_table[0]); i++)
+    for (int i = 0; i < BSP_PCF8575_INSTANCE_COUNT; i++)
     {
         dev = &dev_table[i];
         dev->of = &of_pcf8575_dev[i];
+        const char *int_pin_name = i == 0 ? BSP_PCF8575_0_INT_PIN_NAME : BSP_PCF8575_1_INT_PIN_NAME;
+        dev->of->int_pin = (rt_strcmp(int_pin_name, "none") == 0) ? PIN_NONE : rt_pin_get(int_pin_name);
         dev->bus_dev = rt_device_find(dev->of->bus_name);
         RT_ASSERT(dev->bus_dev);
         device = &dev->parent;
